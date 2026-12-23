@@ -1,4 +1,4 @@
-const CACHE = "htr-pwa-v35-stage68";
+const CACHE = "htr-pwa-v36-stage68";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(self.skipWaiting());
@@ -7,7 +7,11 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith("htr-pwa-") && k !== CACHE)
+          .map((k) => caches.delete(k)),
+      ),
     ).then(() => self.clients.claim()),
   );
 });
