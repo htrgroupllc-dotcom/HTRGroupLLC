@@ -1,4 +1,4 @@
-const CACHE = "htr-pwa-v36-stage68";
+const CACHE = "htr-pwa-v37-stage68";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(self.skipWaiting());
@@ -41,7 +41,28 @@ self.addEventListener("fetch", (e) => {
 
   if (e.request.mode === "navigate") {
     e.respondWith(
-      fetch(e.request).catch(() => offlineShellFor(url.pathname)),
+      fetch(e.request, { cache: "no-cache" })
+        .then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            const shellKey =
+              url.pathname === "/employee" || url.pathname.startsWith("/employee/")
+                ? "/employee.html"
+                : url.pathname === "/dispatcher" || url.pathname.startsWith("/dispatcher/")
+                  ? "/dispatcher.html"
+                  : url.pathname === "/admin" || url.pathname.startsWith("/admin/")
+                    ? "/admin/index.html"
+                    : url.pathname === "/pay" || url.pathname.startsWith("/pay/")
+                      ? "/pay/index.html"
+                      : "/index.html";
+            caches.open(CACHE).then((c) => {
+              c.put(shellKey, clone.clone());
+              c.put(e.request, clone);
+            });
+          }
+          return res;
+        })
+        .catch(() => offlineShellFor(url.pathname)),
     );
     return;
   }

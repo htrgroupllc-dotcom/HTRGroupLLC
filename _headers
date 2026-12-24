@@ -3,3 +3,64 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/dispatcher-manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/admin-manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/pay-manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/employee
+  Cache-Control: no-cache, must-revalidate
+
+/employee/
+  Cache-Control: no-cache, must-revalidate
+
+/employee.html
+  Cache-Control: no-cache, must-revalidate
+
+/admin
+  Cache-Control: no-cache, must-revalidate
+
+/admin/
+  Cache-Control: no-cache, must-revalidate
+
+/admin/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/dispatcher
+  Cache-Control: no-cache, must-revalidate
+
+/dispatcher/
+  Cache-Control: no-cache, must-revalidate
+
+/dispatcher.html
+  Cache-Control: no-cache, must-revalidate
