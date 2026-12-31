@@ -84,6 +84,7 @@ OPTIONAL_EXACT_FILES=(
   "admin/dispatchers.html"
   "admin-pwa.html"
   "dispatcher-admin.html"
+  "employee-manifest.json"
   "assets/header-mobile-fix.css"
   "icon-192.png"
   "icon-512.png"
