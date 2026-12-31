@@ -1,4 +1,4 @@
-const CACHE = "htr-pwa-v40-stage68";
+const CACHE = "htr-pwa-v41-stage68";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(self.skipWaiting());
@@ -116,6 +116,21 @@ async function checkAndSetBadge() {
     const res = await fetch(`${apiBase}/api/employee/unread-count${since}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    if (res.status === 401) {
+      const err = await res.json().catch(() => ({}));
+      let expired = false;
+      try {
+        const part = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        const exp = JSON.parse(atob(part)).exp;
+        expired = typeof exp === "number" && exp * 1000 <= Date.now();
+      } catch { /* keep token unless the server revoked it */ }
+      if ((expired || ["Account deactivated", "Credentials changed", "Trusted device revoked"].includes(err && err.error))
+        && (await dbGet(db, "token")) === token) {
+        await dbSet(db, "token", null);
+        if ("clearAppBadge" in self) self.clearAppBadge().catch(() => {});
+      }
+      return;
+    }
     if (!res.ok) return;
     const data = await res.json();
     const count = typeof data.count === "number" ? data.count : 0;

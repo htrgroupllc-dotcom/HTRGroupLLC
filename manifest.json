@@ -1,7 +1,8 @@
 {
-  "name": "HTR Group — Staff Portal",
-  "short_name": "HTR Group",
-  "description": "Admin & Employee portal for Hi-Tech Repair Group",
+  "id": "/",
+  "name": "HTR Group — Appliance",
+  "short_name": "HTR Appliance",
+  "description": "Appliance repair by Hi-Tech Repair Group",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

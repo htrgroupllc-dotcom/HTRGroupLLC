@@ -1,0 +1,26 @@
+{
+  "id": "/employee",
+  "name": "HTR Employee",
+  "short_name": "HTR Employee",
+  "description": "Employee cabinet — Hi-Tech Repair Group",
+  "start_url": "/employee",
+  "scope": "/employee",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF1F5",
+  "theme_color": "#1B6FE8",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

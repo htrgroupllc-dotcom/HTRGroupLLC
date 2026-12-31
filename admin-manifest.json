@@ -1,9 +1,10 @@
 {
+  "id": "/admin/",
   "name": "HTR Group — Admin Panel",
   "short_name": "HTR Admin",
   "description": "Admin CRM panel for Hi-Tech Repair Group",
   "start_url": "/admin/",
-  "scope": "https://htrgrouptx.com/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
