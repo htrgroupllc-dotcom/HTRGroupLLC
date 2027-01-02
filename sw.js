@@ -1,4 +1,4 @@
-const CACHE = "htr-pwa-v41-stage68";
+const CACHE = "htr-pwa-v42-stage68";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(self.skipWaiting());
